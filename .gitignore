@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.vercel
+out/
+local.db
+local.db-journal
+.env
+.env.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+public/uploads/
+brand-identity/
+design-concepts/
+design-concepts-brand/
