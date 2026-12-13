@@ -3,6 +3,17 @@ import { db, ensureDbSchema } from "@/db";
 import { portfolioItems } from "@/db/schema";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { resolveMediaEmbed } from "@/lib/cloudinary";
+import { getAllPortfolioItems } from "@/lib/data";
+
+export async function GET() {
+  try {
+    const items = await getAllPortfolioItems();
+    return NextResponse.json({ items });
+  } catch (err) {
+    console.error("GET /api/portfolio failed:", err);
+    return NextResponse.json({ error: "Failed to load portfolio items" }, { status: 500 });
+  }
+}
 
 export async function POST(req: Request) {
   if (!(await isAdminAuthenticated())) {
@@ -12,15 +23,43 @@ export async function POST(req: Request) {
   try {
     await ensureDbSchema();
     const body = await req.json();
-    const graduateId = Number(body.graduateId);
+
+    const graduateIdRaw =
+      body.graduateId !== null && body.graduateId !== undefined && body.graduateId !== ""
+        ? Number(body.graduateId)
+        : null;
+    const graduateId = Number.isInteger(graduateIdRaw) && (graduateIdRaw as number) > 0 ? graduateIdRaw : null;
+
+    const industryIdRaw =
+      body.industryId !== null && body.industryId !== undefined && body.industryId !== ""
+        ? Number(body.industryId)
+        : null;
+    const industryId = Number.isInteger(industryIdRaw) && (industryIdRaw as number) > 0 ? industryIdRaw : null;
+
+    const ownerType =
+      body.ownerType === "agency" || body.ownerType === "graduate" || body.ownerType === "both"
+        ? body.ownerType
+        : graduateId && industryId
+        ? "both"
+        : graduateId
+        ? "graduate"
+        : "agency";
+
     const titleEn = String(body.titleEn || "").trim();
     const titleAr = String(body.titleAr || titleEn).trim();
     const thumbnailUrl = String(body.thumbnailUrl || body.mediaUrl || "").trim();
     const mediaUrl = String(body.mediaUrl || body.thumbnailUrl || "").trim();
 
-    if (!Number.isInteger(graduateId) || !titleEn || !thumbnailUrl) {
+    if (!titleEn || !thumbnailUrl) {
       return NextResponse.json(
-        { error: "Graduate, project title, and thumbnail/media URL are required." },
+        { error: "Project title and thumbnail/media URL are required." },
+        { status: 400 }
+      );
+    }
+
+    if (!graduateId && !industryId) {
+      return NextResponse.json(
+        { error: "Select at least an Industry or a Graduate for this work." },
         { status: 400 }
       );
     }
@@ -42,6 +81,9 @@ export async function POST(req: Request) {
       .insert(portfolioItems)
       .values({
         graduateId,
+        industryId,
+        ownerType,
+        clientName: String(body.clientName || "").trim(),
         type:
           body.type === "reel" || body.type === "design" ? body.type : "campaign",
         titleEn,

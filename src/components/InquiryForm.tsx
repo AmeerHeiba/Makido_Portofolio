@@ -5,9 +5,17 @@ import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
 import { AGENCY_SERVICES, MAKIDO_BRAND, MAKIDO_TRACKS, buildWhatsAppLink } from "@/lib/brand";
 import { useLanguage } from "@/lib/i18n";
 
+export interface IndustryOption {
+  slug: string;
+  nameEn: string;
+  nameAr: string;
+}
+
 interface InquiryFormProps {
   kind: "course_booking" | "agency_service" | "hire_graduate";
   defaultTrackOrService?: string;
+  defaultBusinessIndustry?: string;
+  industries?: IndustryOption[];
   graduateId?: number;
   graduateName?: string;
   graduateWhatsapp?: string;
@@ -17,6 +25,8 @@ interface InquiryFormProps {
 export function InquiryForm({
   kind,
   defaultTrackOrService,
+  defaultBusinessIndustry,
+  industries,
   graduateId,
   graduateName,
   graduateWhatsapp,
@@ -26,6 +36,9 @@ export function InquiryForm({
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [businessIndustry, setBusinessIndustry] = useState(
+    defaultBusinessIndustry || (industries?.[0]?.nameEn ?? "")
+  );
   const [trackOrService, setTrackOrService] = useState(
     defaultTrackOrService ||
       (kind === "course_booking"
@@ -47,7 +60,7 @@ export function InquiryForm({
         }))
       : kind === "agency_service"
       ? [
-          ...AGENCY_SERVICES.map((sv) => ({
+          ...AGENCY_SERVICES.filter((sv) => !sv.isAcademy).map((sv) => ({
             value: sv.titleEn,
             label: lang === "ar" ? sv.titleAr : sv.titleEn,
           })),
@@ -77,6 +90,7 @@ export function InquiryForm({
           phone,
           email,
           trackOrService,
+          businessIndustry: kind === "agency_service" ? businessIndustry : "",
           graduateId: graduateId ?? null,
           graduateName: graduateName ?? "",
           notes,
@@ -105,7 +119,7 @@ export function InquiryForm({
     kind === "course_booking"
       ? `مرحباً ماكيدو، سجلت لحجز كورس (${trackOrService}) من الموقع.\nالاسم: ${fullName}\nالموبايل: ${phone}${notes ? `\nملاحظات: ${notes}` : ""}`
       : kind === "agency_service"
-      ? `مرحباً ماكيدو، أريد طلب عرض سعر لخدمة (${trackOrService}).\nالاسم: ${fullName}\nالموبايل: ${phone}${notes ? `\nالتفاصيل: ${notes}` : ""}`
+      ? `مرحباً ماكيدو، أريد طلب عرض سعر لخدمة (${trackOrService})${businessIndustry ? ` — نوع البيزنس: ${businessIndustry}` : ""}.\nالاسم: ${fullName}\nالموبايل: ${phone}${notes ? `\nالتفاصيل: ${notes}` : ""}`
       : `مرحباً ماكيدو، أرغب في التواصل/التعاقد مع الخريج (${graduateName}) لـ (${trackOrService}).\nالاسم: ${fullName}\nالموبايل: ${phone}${notes ? `\nالتفاصيل: ${notes}` : ""}`;
 
   if (submitted) {
@@ -207,19 +221,41 @@ export function InquiryForm({
           </select>
         </div>
 
-        <div>
-          <label className="mb-1.5 block text-xs font-medium text-[#C2C8CC]">
-            {t("Email (Optional)", "البريد الإلكتروني (اختياري)")}
-          </label>
-          <input
-            type="email"
-            dir="ltr"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="name@brand.com"
-            className="makido-input px-4 py-3 text-sm"
-          />
-        </div>
+        {kind === "agency_service" && industries && industries.length > 0 ? (
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-[#C2C8CC]">
+              {t("Business Type *", "نوع البيزنس *")}
+            </label>
+            <select
+              value={businessIndustry}
+              onChange={(e) => setBusinessIndustry(e.target.value)}
+              className="makido-input px-4 py-3 text-sm"
+            >
+              {industries.map((ind) => (
+                <option key={ind.slug} value={ind.nameEn} className="bg-[#0A0506] text-[#F6F3EE]">
+                  {lang === "ar" ? ind.nameAr : ind.nameEn}
+                </option>
+              ))}
+              <option value="Other Business" className="bg-[#0A0506] text-[#F6F3EE]">
+                {t("Other Sector", "مجال آخر")}
+              </option>
+            </select>
+          </div>
+        ) : (
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-[#C2C8CC]">
+              {t("Email (Optional)", "البريد الإلكتروني (اختياري)")}
+            </label>
+            <input
+              type="email"
+              dir="ltr"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="name@brand.com"
+              className="makido-input px-4 py-3 text-sm"
+            />
+          </div>
+        )}
       </div>
 
       <div>

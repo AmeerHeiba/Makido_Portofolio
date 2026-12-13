@@ -44,6 +44,7 @@ export async function POST(req: Request) {
         phone,
         email: String(body.email || "").trim(),
         trackOrService,
+        businessIndustry: String(body.businessIndustry || "").trim(),
         graduateId: body.graduateId ? Number(body.graduateId) : null,
         graduateName: String(body.graduateName || "").trim(),
         notes: String(body.notes || "").trim(),

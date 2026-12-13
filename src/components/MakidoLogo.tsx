@@ -86,7 +86,7 @@ export function MakidoLogo({
 
       {showTagline && (
         <span
-          className="mt-1 text-[9px] tracking-[0.22em] font-medium uppercase leading-none"
+          className="mt-1 hidden text-[9px] font-medium uppercase leading-none tracking-[0.22em] sm:block"
           style={{ color: subColor }}
         >
           Marketing And Advertising Agency

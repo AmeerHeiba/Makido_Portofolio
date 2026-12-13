@@ -11,72 +11,93 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#0A0506]/90">
-      <div className="makido-container py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#080405]/95">
+      {/* Subtle Ambient Burgundy Glow Behind Giant Wordmark */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(138,37,54,0.34),transparent_72%)]"
+      />
+
+      <div className="makido-container relative pt-16 pb-10">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-5">
             <div dir="ltr" className="inline-block">
               <MakidoLogo variant="light" showTagline size="md" />
             </div>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#9AA3A8]">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#9AA3A8]">
               {t(
-                "MAKIDO Marketing & Advertising Agency and Creative Academy — showcasing certified talent in Marketing, Graphic Design, and Reel Making.",
-                "وكالة ماكيدو للتسويق والإعلان وأكاديمية التدريب الإبداعي — منصة بورتفوليو الخريجين المعتمدين في الماركتنج، الجرافيك، والريل ميكينج."
+                "MAKIDO Marketing & Advertising Agency and Creative Academy — scaling Egyptian brands with high-impact reels, ads, and certified talent.",
+                "وكالة ماكيدو للتسويق والإعلان وأكاديمية التدريب الإبداعي — نكبر براندك بريلز وإعلانات مدروسة ومواهب معتمدة."
               )}
             </p>
-            <p className="mt-3 text-xs tracking-[0.22em] uppercase text-[#9AA3A8]/80">
+            <p className="mt-3 text-[11px] tracking-[0.22em] uppercase text-[#9AA3A8]/75">
               {t(MAKIDO_BRAND.sloganEn, MAKIDO_BRAND.sloganAr)}
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div>
+          {/* Agency & Work */}
+          <div className="lg:col-span-2">
             <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6F3EE]">
               <span className="makido-square-bullet" />
-              {t("Explore", "تصفح الموقع")}
+              {t("Agency", "الوكالة")}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#9AA3A8]">
               <li>
-                <Link href="/graduates" className="transition hover:text-[#F6F3EE]">
-                  {t("All Graduates & Portfolios", "كل الخريجين والبورتفوليو")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/graduates?track=marketing" className="transition hover:text-[#F6F3EE]">
-                  {t("Marketing Track", "مسار الماركتنج")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/graduates?track=graphic_design" className="transition hover:text-[#F6F3EE]">
-                  {t("Graphic Design Track", "مسار الجرافيك")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/graduates?track=reel_making" className="transition hover:text-[#F6F3EE]">
-                  {t("Reel Making Track", "مسار الريل ميكينج")}
-                </Link>
-              </li>
-              <li>
                 <Link href="/#services" className="transition hover:text-[#F6F3EE]">
-                  {t("Agency Services", "خدمات الوكالة")}
+                  {t("Services", "خدماتنا")}
                 </Link>
               </li>
               <li>
-                <Link href="/#courses" className="transition hover:text-[#F6F3EE]">
-                  {t("Book a Course", "حجز الكورسات")}
+                <Link href="/#industries" className="transition hover:text-[#F6F3EE]">
+                  {t("Work by Industry", "أعمالنا حسب المجال")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/feedback" className="transition hover:text-[#F6F3EE]">
+                  {t("Client Feedback", "آراء العملاء")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/#contact" className="transition hover:text-[#F6F3EE]">
+                  {t("Start a Project", "اطلب عرض سعر")}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Direct Contact & Official Socials */}
-          <div>
+          {/* Academy & Graduates */}
+          <div className="lg:col-span-2">
             <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6F3EE]">
               <span className="makido-square-bullet" />
-              {t("Connect With Makido", "تواصل مع ماكيدو")}
+              {t("Academy", "الأكاديمية")}
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#9AA3A8]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#9AA3A8]">
+              <li>
+                <Link href="/academy" className="transition hover:text-[#F6F3EE]">
+                  {t("Courses & Tracks", "الكورسات والمسارات")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/graduates" className="transition hover:text-[#F6F3EE]">
+                  {t("Graduates Portfolio", "بورتفوليو الخريجين")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/academy/feedback" className="transition hover:text-[#F6F3EE]">
+                  {t("Graduates Reviews", "آراء الخريجين")}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Direct Contact */}
+          <div className="lg:col-span-3">
+            <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6F3EE]">
+              <span className="makido-square-bullet" />
+              {t("Connect", "تواصل معنا")}
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#9AA3A8]">
               <li>
                 <a
                   href={MAKIDO_BRAND.whatsappUrl}
@@ -101,12 +122,12 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-4 flex items-center gap-2.5">
               <a
                 href={MAKIDO_BRAND.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-[#F6F3EE] transition hover:border-[#8A2536] hover:bg-[#5A1823]/50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-[#F6F3EE] transition hover:border-[#9E2A3D] hover:bg-[#5A1823]/45"
               >
                 <Instagram className="h-3.5 w-3.5" />
                 Instagram
@@ -115,7 +136,7 @@ export function Footer() {
                 href={MAKIDO_BRAND.facebookUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-[#F6F3EE] transition hover:border-[#8A2536] hover:bg-[#5A1823]/50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-[#F6F3EE] transition hover:border-[#9E2A3D] hover:bg-[#5A1823]/45"
               >
                 <Facebook className="h-3.5 w-3.5" />
                 Facebook
@@ -124,7 +145,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#9AA3A8] sm:flex-row">
+        {/* Giant Edge-to-Edge MAKIDO Wordmark (Clean Kinetic Signature) */}
+        <div className="mt-14 select-none overflow-hidden text-center" dir="ltr" aria-hidden>
+          <div className="makido-giant-wordmark font-display font-bold tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-b from-[#F6F3EE]/18 via-[#F6F3EE]/08 to-transparent">
+            MAKIDO
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#9AA3A8] sm:flex-row">
           <p>
             © {new Date().getFullYear()} MAKIDO —{" "}
             {t(

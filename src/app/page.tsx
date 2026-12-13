@@ -1,12 +1,28 @@
 import React from "react";
-import { getGraduatesWithPortfolio } from "@/lib/data";
+import {
+  getAllPortfolioItems,
+  getGraduatesWithPortfolio,
+  getIndustries,
+  getTestimonials,
+} from "@/lib/data";
 import { HomeClient } from "@/components/HomeClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const graduates = await getGraduatesWithPortfolio();
-  const totalWorks = graduates.reduce((sum, g) => sum + g.portfolio.length, 0);
+  const [industries, clientTestimonials, allWorks, graduates] = await Promise.all([
+    getIndustries(false),
+    getTestimonials("client"),
+    getAllPortfolioItems(),
+    getGraduatesWithPortfolio(),
+  ]);
 
-  return <HomeClient graduates={graduates} totalWorks={totalWorks} />;
+  return (
+    <HomeClient
+      industries={industries}
+      clientTestimonials={clientTestimonials}
+      totalWorks={allWorks.length}
+      graduatesCount={graduates.length}
+    />
+  );
 }
