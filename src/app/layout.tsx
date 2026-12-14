@@ -3,6 +3,9 @@ import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ScrollProgressAndGlow } from "@/components/ScrollProgressAndGlow";
+import { FloatingWhatsAppBar } from "@/components/FloatingWhatsAppBar";
+import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 
 export const metadata: Metadata = {
   title: "MAKIDO — Marketing And Advertising Agency & Graduates Portfolio Hub",
@@ -32,12 +35,15 @@ export default function RootLayout({
         />
       </head>
       <body className="makido-brand-bg antialiased selection:bg-[#5A1823] selection:text-[#F6F3EE]">
+        <AnalyticsScripts />
         <LanguageProvider>
-          <div className="flex min-h-screen flex-col">
+          <ScrollProgressAndGlow />
+          <div className="relative z-20 flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
+          <FloatingWhatsAppBar />
         </LanguageProvider>
       </body>
     </html>

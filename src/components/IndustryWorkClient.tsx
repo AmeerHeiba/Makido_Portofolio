@@ -1,18 +1,21 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
   MessageCircle,
   Play,
+  Share2,
   Sparkles,
   X,
 } from "lucide-react";
 import type { IndustryWithWorksDTO, PortfolioItemDTO } from "@/lib/data";
 import { buildWhatsAppLink } from "@/lib/brand";
 import { useLanguage } from "@/lib/i18n";
+import { trackEvent } from "@/lib/tracking";
 import { PortfolioLightbox } from "./PortfolioLightbox";
 import { InquiryForm, type IndustryOption } from "./InquiryForm";
 
@@ -30,6 +33,32 @@ export function IndustryWorkClient({
   const [activeTab, setActiveTab] = useState<"all" | "reel" | "design" | "campaign">("all");
   const [activeWork, setActiveWork] = useState<PortfolioItemDTO | null>(null);
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  useEffect(() => {
+    trackEvent("ViewContent", {
+      content_category: "industry_portfolio",
+      content_name: industry.nameEn,
+    });
+  }, [industry.nameEn]);
+
+  const handleCopySectorLink = async () => {
+    try {
+      const url = typeof window !== "undefined" ? window.location.href : "";
+      if (navigator.share) {
+        await navigator.share({
+          title: `${name} — MAKIDO Portfolio`,
+          url,
+        });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2400);
+    } catch {
+      // ignore cancelled share
+    }
+  };
 
   const name = lang === "ar" ? industry.nameAr : industry.nameEn;
   const subtitle = lang === "ar" ? industry.subtitleAr : industry.subtitleEn;
@@ -65,13 +94,28 @@ export function IndustryWorkClient({
           <span>{t("All Industries", "كل المجالات")}</span>
         </Link>
 
-        <button
-          type="button"
-          onClick={() => setQuoteOpen(true)}
-          className="rounded-full bg-[#F6F3EE] px-5 py-2 text-xs font-semibold text-[#0A0506] transition hover:bg-white cursor-pointer sm:text-sm"
-        >
-          {t("Book Similar Project", "اطلب شغل مشابه")}
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleCopySectorLink}
+            className="makido-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
+          >
+            {copiedLink ? <Check className="h-3.5 w-3.5 text-[#E04862]" /> : <Share2 className="h-3.5 w-3.5" />}
+            <span>
+              {copiedLink
+                ? t("Sector Link Copied!", "تم نسخ لينك المجال!")
+                : t("Share Sector Link", "نسخ لينك المجال")}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setQuoteOpen(true)}
+            className="rounded-full bg-[#F6F3EE] px-5 py-2 text-xs font-semibold text-[#0A0506] transition hover:bg-white cursor-pointer sm:text-sm"
+          >
+            {t("Book Similar Project", "اطلب شغل مشابه")}
+          </button>
+        </div>
       </div>
 
       {/* Sector Hero Banner */}
@@ -266,6 +310,12 @@ export function IndustryWorkClient({
               href={waUrl}
               target="_blank"
               rel="noreferrer"
+              onClick={() =>
+                trackEvent("Contact", {
+                  source: "sector_whatsapp",
+                  industry: industry.nameEn,
+                })
+              }
               className="makido-pill inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
             >
               <MessageCircle className="h-4 w-4" />
