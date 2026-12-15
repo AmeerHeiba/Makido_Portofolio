@@ -147,7 +147,7 @@ export function FeedbackWallClient({
                 <div>
                   {/* Top Row: Rating + Metric */}
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-0.5 text-[#E04862]">
+                    <div className="flex items-center gap-0.5 text-[#F6F3EE]">
                       {Array.from({ length: item.rating }).map((_, i) => (
                         <Star key={i} className="h-3.5 w-3.5 fill-current" />
                       ))}
@@ -176,7 +176,7 @@ export function FeedbackWallClient({
                         className="max-h-60 w-full object-cover transition duration-300 group-hover:scale-105"
                       />
                       {item.format === "video" && (
-                        <span className="absolute left-1/2 top-1/2 inline-flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E04862] bg-black/70 text-[#F6F3EE]">
+                        <span className="absolute left-1/2 top-1/2 inline-flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#F6F3EE]/60 bg-[#0A0506]/75 text-[#F6F3EE]">
                           <Play className="h-4 w-4 fill-current" />
                         </span>
                       )}
@@ -204,7 +204,7 @@ export function FeedbackWallClient({
                     <div>
                       <div className="flex items-center gap-1.5 font-display text-sm font-bold text-[#F6F3EE]">
                         <span>{author}</span>
-                        <BadgeCheck className="h-3.5 w-3.5 text-[#E04862]" />
+                        <BadgeCheck className="h-3.5 w-3.5 text-[#9AA3A8]" />
                       </div>
                       <div className="text-xs text-[#9AA3A8]">{role}</div>
                     </div>
@@ -213,7 +213,7 @@ export function FeedbackWallClient({
                   {!isClient && item.graduateSlug && (
                     <Link
                       href={`/graduates/${item.graduateSlug}`}
-                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#E04862] hover:underline"
+                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#F6F3EE] underline decoration-[#8A2536] underline-offset-4 hover:text-[#9AA3A8]"
                     >
                       <span>{t("Portfolio", "البورتفوليو")}</span>
                       <ArrowIcon className="h-3.5 w-3.5" />

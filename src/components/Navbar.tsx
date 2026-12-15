@@ -29,7 +29,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#080405]/82 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0A0506]/86 backdrop-blur-xl">
       <div className="makido-container flex items-center justify-between gap-3 py-3.5 sm:gap-6">
         <Link href="/" className="shrink-0" dir="ltr" onClick={() => setMobileOpen(false)}>
           <span className="sm:hidden">

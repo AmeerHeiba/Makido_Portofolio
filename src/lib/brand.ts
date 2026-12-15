@@ -12,8 +12,7 @@ export const MAKIDO_BRAND = {
   facebookUrl: "https://www.facebook.com/profile.php?id=61596213402985",
   colors: {
     burgundy: "#5A1823",
-    burgundyBright: "#8A2536",
-    crimson: "#D63B55",
+    burgundyHover: "#74202E",
     black: "#0A0506",
     silver: "#9AA3A8",
     white: "#F6F3EE",
@@ -111,7 +110,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   {
     key: "social_media",
     number: "01",
-    accent: "#B82942",
+    accent: "#9AA3A8",
     pillEn: "Social Media",
     pillAr: "إدارة السوشيال ميديا",
     titleEn: "Social Media Management",
@@ -129,7 +128,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   {
     key: "reels",
     number: "02",
-    accent: "#D63B55",
+    accent: "#F6F3EE",
     pillEn: "Reels Production",
     pillAr: "إنتاج الريلز",
     titleEn: "Commercial Reels Production",
@@ -147,7 +146,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   {
     key: "branding",
     number: "03",
-    accent: "#A3325C",
+    accent: "#9AA3A8",
     pillEn: "Branding",
     pillAr: "الهوية البصرية",
     titleEn: "Branding & Visual Identity",
@@ -165,7 +164,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   {
     key: "advertising",
     number: "04",
-    accent: "#C9523D",
+    accent: "#F6F3EE",
     pillEn: "Performance Ads",
     pillAr: "الحملات الإعلانية",
     titleEn: "Performance Advertising",
@@ -183,7 +182,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   {
     key: "academy",
     number: "05",
-    accent: "#C98A4B",
+    accent: "#9AA3A8",
     pillEn: "Academy & Courses",
     pillAr: "التدريب والكورسات",
     titleEn: "MAKIDO Academy & Courses",

@@ -86,7 +86,7 @@ export function ScrollProgressAndGlow() {
         className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-transparent"
       >
         <div
-          className="h-full origin-left bg-gradient-to-r from-[#8A2536] via-[#E04862] to-[#F6F3EE]/85 transition-transform duration-100 ease-out"
+          className="h-full origin-left bg-gradient-to-r from-[#5A1823] via-[#9AA3A8] to-[#F6F3EE] transition-transform duration-100 ease-out"
           style={{ transform: `scaleX(${progress})` }}
         />
       </div>
@@ -98,7 +98,7 @@ export function ScrollProgressAndGlow() {
         className="pointer-events-none fixed left-0 top-0 z-10 hidden h-[360px] w-[360px] rounded-full opacity-0 transition-opacity duration-500 lg:block"
         style={{
           background:
-            "radial-gradient(circle, rgba(214, 59, 85, 0.10) 0%, rgba(138, 37, 54, 0.04) 45%, transparent 70%)",
+            "radial-gradient(circle, rgba(90, 24, 35, 0.22) 0%, rgba(90, 24, 35, 0.08) 45%, transparent 70%)",
           willChange: "transform",
         }}
       />

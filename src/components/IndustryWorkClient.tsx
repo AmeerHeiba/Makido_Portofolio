@@ -100,7 +100,7 @@ export function IndustryWorkClient({
             onClick={handleCopySectorLink}
             className="makido-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
           >
-            {copiedLink ? <Check className="h-3.5 w-3.5 text-[#E04862]" /> : <Share2 className="h-3.5 w-3.5" />}
+            {copiedLink ? <Check className="h-3.5 w-3.5 text-[#F6F3EE]" /> : <Share2 className="h-3.5 w-3.5" />}
             <span>
               {copiedLink
                 ? t("Sector Link Copied!", "تم نسخ لينك المجال!")
@@ -141,11 +141,13 @@ export function IndustryWorkClient({
               <div className="text-xs text-[#9AA3A8]">
                 {lang === "ar" ? industry.statLabelAr : industry.statLabelEn}
               </div>
-              <div className="mt-1 text-xs text-[#C2C8CC]" dir="ltr">
-                {industry.worksCount} {t("Verified Works", "أعمال موثّقة")}
+              <div className="mt-1 text-xs text-[#C2C8CC]">
+                {industry.worksCount === 1
+                  ? t("1 Verified Work", "عمل موثّق واحد")
+                  : `${industry.worksCount} ${t("Verified Works", "أعمال موثّقة")}`}
               </div>
             </div>
-            <div className="font-display text-3xl font-bold text-[#E04862] sm:text-4xl" dir="ltr">
+            <div className="font-display text-3xl font-bold text-[#F6F3EE] sm:text-4xl" dir="ltr">
               {industry.statValue}
             </div>
           </div>
@@ -222,7 +224,7 @@ export function IndustryWorkClient({
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0506]/90 via-transparent to-black/20" />
 
                   {isReel && (
-                    <span className="absolute left-1/2 top-1/2 inline-flex h-13 w-13 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E04862]/80 bg-[#0A0506]/65 text-[#F6F3EE] backdrop-blur-sm transition group-hover:scale-110 group-hover:bg-[#5A1823]">
+                    <span className="absolute left-1/2 top-1/2 inline-flex h-13 w-13 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#F6F3EE]/60 bg-[#0A0506]/70 text-[#F6F3EE] backdrop-blur-sm transition group-hover:scale-110 group-hover:bg-[#5A1823]">
                       <Play className="h-5 w-5 fill-current" />
                     </span>
                   )}
@@ -286,7 +288,7 @@ export function IndustryWorkClient({
       <section className="mt-14 rounded-3xl border border-[#8A2536]/45 bg-gradient-to-r from-[#22090F] via-[#120608] to-[#1D080D] p-7 sm:p-10">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.18em] text-[#E04862] uppercase">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.18em] text-[#9AA3A8] uppercase">
               <Sparkles className="h-3.5 w-3.5" />
               {name}
             </span>
@@ -340,7 +342,7 @@ export function IndustryWorkClient({
           >
             <div className="mb-5 flex items-center justify-between">
               <div>
-                <p className="text-xs font-semibold tracking-wider text-[#E04862] uppercase">
+                <p className="text-xs font-semibold tracking-wider text-[#9AA3A8] uppercase">
                   {name}
                 </p>
                 <h3 className="font-display text-xl font-bold text-[#F6F3EE]">

@@ -932,7 +932,7 @@ export function AdminDashboardClient({
                     </div>
                     <Link
                       href={`/work/${ind.slug}`}
-                      className="text-xs text-[#E04862] hover:underline"
+                      className="text-xs text-[#9AA3A8] underline decoration-[#5A1823] underline-offset-4 hover:text-[#F6F3EE]"
                       dir="ltr"
                     >
                       /work/{ind.slug}
@@ -952,7 +952,7 @@ export function AdminDashboardClient({
                   <button
                     type="button"
                     onClick={() => startEditIndustry(ind)}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#C2C8CC] hover:border-[#E04862] hover:text-[#F6F3EE] cursor-pointer"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#C2C8CC] hover:border-[#8A2536] hover:text-[#F6F3EE] cursor-pointer"
                     title="Edit"
                   >
                     <Pencil className="h-3.5 w-3.5" />
@@ -1263,7 +1263,7 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => startEditWork(w)}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#C2C8CC] hover:border-[#E04862] hover:text-[#F6F3EE] cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#C2C8CC] hover:border-[#8A2536] hover:text-[#F6F3EE] cursor-pointer"
                       title="Edit work"
                     >
                       <Pencil className="h-3.5 w-3.5" />
@@ -1484,7 +1484,7 @@ export function AdminDashboardClient({
                     onClick={() => handleToggleFeaturedGrad(g)}
                     className={`inline-flex h-8 w-8 items-center justify-center rounded-full border cursor-pointer ${
                       g.isFeatured
-                        ? "border-[#C98A4B] bg-[#C98A4B]/20 text-[#E6B882]"
+                        ? "border-[#8A2536] bg-[#5A1823]/70 text-[#F6F3EE]"
                         : "border-white/15 text-[#9AA3A8]"
                     }`}
                     title="Toggle Featured"
@@ -1494,7 +1494,7 @@ export function AdminDashboardClient({
                   <button
                     type="button"
                     onClick={() => startEditGraduate(g)}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#C2C8CC] hover:border-[#E04862] hover:text-[#F6F3EE] cursor-pointer"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#C2C8CC] hover:border-[#8A2536] hover:text-[#F6F3EE] cursor-pointer"
                     title="Edit graduate"
                   >
                     <Pencil className="h-3.5 w-3.5" />
@@ -1770,7 +1770,7 @@ export function AdminDashboardClient({
                         {item.audience} · {item.format}
                       </span>
                       {item.metricBadge && (
-                        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-[#E6B882]">
+                        <span className="rounded-full bg-[#5A1823]/60 px-2 py-0.5 text-[10px] text-[#F6F3EE]">
                           {item.metricBadge}
                         </span>
                       )}
@@ -1784,7 +1784,7 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => startEditTestimonial(item)}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#C2C8CC] hover:border-[#E04862] hover:text-[#F6F3EE] cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#C2C8CC] hover:border-[#8A2536] hover:text-[#F6F3EE] cursor-pointer"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
@@ -1820,7 +1820,7 @@ export function AdminDashboardClient({
                     {inq.kind.replace("_", " ")}
                   </span>
                   {inq.businessIndustry && (
-                    <span className="rounded-full border border-[#E04862]/40 bg-[#5A1823]/25 px-2.5 py-0.5 text-[11px] text-[#F6F3EE]">
+                    <span className="rounded-full border border-[#8A2536]/60 bg-[#5A1823]/40 px-2.5 py-0.5 text-[11px] text-[#F6F3EE]">
                       {inq.businessIndustry}
                     </span>
                   )}

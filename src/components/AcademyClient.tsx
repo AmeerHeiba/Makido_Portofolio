@@ -34,8 +34,8 @@ export function AcademyClient({ graduates, graduateReviews }: AcademyClientProps
     <div className="makido-container py-12 lg:py-16">
       {/* Clean Academy Header */}
       <section className="max-w-3xl">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#C98A4B]/40 bg-[#C98A4B]/10 px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#E6B882] uppercase">
-          <GraduationCap className="h-3.5 w-3.5" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#8A2536]/60 bg-[#5A1823]/35 px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#F6F3EE] uppercase">
+          <GraduationCap className="h-3.5 w-3.5 text-[#9AA3A8]" />
           <span>{t("MAKIDO ACADEMY · SERVICE 05", "أكاديمية ماكيدو · التدريب والكورسات")}</span>
         </div>
 
@@ -90,12 +90,12 @@ export function AcademyClient({ graduates, graduateReviews }: AcademyClientProps
               <div
                 key={track.key}
                 className={`makido-card flex flex-col justify-between rounded-2xl p-6 ${
-                  active ? "border-[#C98A4B]/70" : ""
+                  active ? "border-[#8A2536]" : ""
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between text-xs text-[#9AA3A8]">
-                    <span className="font-display text-lg font-bold text-[#C98A4B]" dir="ltr">
+                    <span className="font-display text-lg font-bold text-[#F6F3EE]" dir="ltr">
                       {track.number}
                     </span>
                     <span className="rounded-full border border-white/15 px-3 py-1 text-[11px]">
@@ -113,7 +113,7 @@ export function AcademyClient({ graduates, graduateReviews }: AcademyClientProps
                   <ul className="mt-5 space-y-2 border-t border-white/10 pt-4">
                     {(lang === "ar" ? track.outcomesAr : track.outcomesEn).map((o) => (
                       <li key={o} className="flex items-center gap-2 text-xs text-[#E5E0E1]">
-                        <Check className="h-3.5 w-3.5 text-[#C98A4B]" />
+                        <Check className="h-3.5 w-3.5 text-[#9AA3A8]" />
                         <span>{o}</span>
                       </li>
                     ))}
@@ -203,13 +203,13 @@ export function AcademyClient({ graduates, graduateReviews }: AcademyClientProps
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-0.5 text-[#C98A4B]">
+                    <div className="flex items-center gap-0.5 text-[#F6F3EE]">
                       {Array.from({ length: review.rating }).map((_, i) => (
                         <Star key={i} className="h-3.5 w-3.5 fill-current" />
                       ))}
                     </div>
                     {review.metricBadge && (
-                      <span className="rounded-full bg-[#C98A4B]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#F6F3EE]">
+                      <span className="rounded-full bg-[#5A1823]/75 px-2.5 py-0.5 text-[11px] font-semibold text-[#F6F3EE]">
                         {review.metricBadge}
                       </span>
                     )}
@@ -232,7 +232,7 @@ export function AcademyClient({ graduates, graduateReviews }: AcademyClientProps
                   {review.graduateSlug && (
                     <Link
                       href={`/graduates/${review.graduateSlug}`}
-                      className="text-xs font-semibold text-[#E04862] hover:underline"
+                      className="text-xs font-semibold text-[#F6F3EE] underline decoration-[#8A2536] underline-offset-4 hover:text-[#9AA3A8]"
                     >
                       {t("Portfolio →", "البورتفوليو ←")}
                     </Link>

@@ -11,14 +11,14 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#080405]/95">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0A0506]/95">
       {/* Subtle Ambient Burgundy Glow Behind Giant Wordmark */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(138,37,54,0.34),transparent_72%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(90,24,35,0.48),transparent_72%)]"
       />
 
-      <div className="makido-container relative pt-16 pb-10">
+      <div className="makido-container relative pt-16 pb-20 lg:pb-10">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-5">

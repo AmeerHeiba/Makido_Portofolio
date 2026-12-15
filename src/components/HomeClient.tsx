@@ -267,7 +267,7 @@ function ServiceMicroVisual({
           />
         ))}
       </div>
-      <span className="text-[11px] font-semibold text-[#E6B882]">
+      <span className="text-[11px] font-semibold text-[#F6F3EE]">
         {lang === "ar" ? "خريجون معتمدون" : "Certified Graduates"}
       </span>
     </div>
@@ -515,7 +515,7 @@ export function HomeClient({
       <section className="relative flex min-h-[calc(86vh-68px)] flex-col justify-center overflow-hidden">
         <div
           aria-hidden
-          className="makido-aurora-orb pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(158,42,61,0.22)_0%,rgba(90,24,35,0.08)_46%,transparent_72%)] blur-2xl"
+          className="makido-aurora-orb pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(90,24,35,0.42)_0%,rgba(90,24,35,0.14)_46%,transparent_72%)] blur-2xl"
         />
 
         <div className="makido-container relative py-12 sm:py-16 lg:py-20">
@@ -523,7 +523,7 @@ export function HomeClient({
             {/* Hero Copy */}
             <div className="lg:col-span-7">
               <div className="hero-reveal inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#D8D1D3] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E04862] animate-pulse" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#9AA3A8] animate-pulse" />
                 <span>
                   {t(
                     "MAKIDO · MARKETING & ADVERTISING AGENCY",
@@ -532,18 +532,22 @@ export function HomeClient({
                 </span>
               </div>
 
-              <h1 className="hero-reveal-delay-1 font-display mt-6 text-4xl font-bold leading-[1.08] tracking-tight text-[#F6F3EE] sm:text-5xl lg:text-6xl">
+              <h1
+                className={`hero-reveal-delay-1 font-display mt-6 text-4xl font-bold tracking-tight text-[#F6F3EE] sm:text-5xl lg:text-6xl ${
+                  isRtl ? "leading-[1.22]" : "leading-[1.08]"
+                }`}
+              >
                 {lang === "ar" ? (
                   <>
                     علامتك التجارية تستحق أن{" "}
-                    <span className="bg-gradient-to-l from-[#F6F3EE] via-[#F3A8B6] to-[#E04862] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-l from-[#F6F3EE] via-[#F6F3EE] to-[#9AA3A8] bg-clip-text text-transparent">
                       تُرى وتبيع.
                     </span>
                   </>
                 ) : (
                   <>
                     YOUR BRAND DESERVES{" "}
-                    <span className="bg-gradient-to-r from-[#F6F3EE] via-[#F3A8B6] to-[#E04862] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-[#F6F3EE] via-[#F6F3EE] to-[#9AA3A8] bg-clip-text text-transparent">
                       TO BE SEEN.
                     </span>
                   </>
@@ -580,7 +584,7 @@ export function HomeClient({
                   href="#services"
                   className="group inline-flex items-center gap-2 text-xs font-medium tracking-wider text-[#9AA3A8] uppercase transition hover:text-[#F6F3EE]"
                 >
-                  <span className="makido-scroll-bob inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 transition group-hover:border-[#E04862]/70">
+                  <span className="makido-scroll-bob inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 transition group-hover:border-[#9AA3A8]">
                     <ArrowDown className="h-3.5 w-3.5" />
                   </span>
                   <span>{t("Scroll to Services", "انزل لاستكشاف خدماتنا")}</span>
@@ -599,7 +603,7 @@ export function HomeClient({
                 <div
                   aria-hidden
                   className="makido-god-rays pointer-events-none absolute left-1/2 top-1/2 h-[360px] w-[360px] rounded-full"
-                  style={{ "--ray-color": "rgba(184, 41, 66, 0.28)" } as React.CSSProperties}
+                  style={{ "--ray-color": "rgba(90, 24, 35, 0.45)" } as React.CSSProperties}
                 />
 
                 <div className="makido-float-slow">
@@ -638,22 +642,22 @@ export function HomeClient({
                         )
                       )}
 
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080405]/92 via-[#080405]/25 to-[#080405]/45" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0506]/92 via-[#0A0506]/25 to-[#0A0506]/45" />
 
                       {/* Top Badges */}
                       <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 text-[10px] font-semibold tracking-wider text-[#F6F3EE] uppercase backdrop-blur-md">
-                          <Film className="h-3 w-3 text-[#E04862]" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0506]/75 px-3 py-1 text-[10px] font-semibold tracking-wider text-[#F6F3EE] uppercase backdrop-blur-md">
+                          <Film className="h-3 w-3 text-[#9AA3A8]" />
                           {t("2026 Showreel", "شوريـل 2026")}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5A1823]/85 px-2.5 py-1 text-[10px] font-semibold text-[#F6F3EE]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#E04862] animate-pulse" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5A1823]/95 px-2.5 py-1 text-[10px] font-semibold text-[#F6F3EE]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#F6F3EE] animate-pulse" />
                           {t("Egypt", "مصر")}
                         </span>
                       </div>
 
                       {/* Centered Play Trigger */}
-                      <span className="absolute left-1/2 top-1/2 inline-flex h-13 w-13 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#F6F3EE]/50 bg-[#0A0506]/65 text-[#F6F3EE] shadow-[0_0_30px_rgba(224,72,98,0.55)] backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:border-[#E04862] group-hover:bg-[#5A1823]">
+                      <span className="absolute left-1/2 top-1/2 inline-flex h-13 w-13 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#F6F3EE]/55 bg-[#0A0506]/70 text-[#F6F3EE] shadow-[0_0_30px_rgba(90,24,35,0.85)] backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:border-[#F6F3EE] group-hover:bg-[#5A1823]">
                         <Play className="h-5 w-5 fill-current" />
                       </span>
 
@@ -678,7 +682,7 @@ export function HomeClient({
                               <span
                                 key={s.slug}
                                 className={`h-1 rounded-full transition-all ${
-                                  idx === reelSlideIdx ? "w-5 bg-[#E04862]" : "w-1.5 bg-white/30"
+                                  idx === reelSlideIdx ? "w-5 bg-[#F6F3EE]" : "w-1.5 bg-white/30"
                                 }`}
                               />
                             ))}
@@ -718,10 +722,10 @@ export function HomeClient({
                     {/* Single Compact Quick Action Link */}
                     <Link
                       href="/academy"
-                      className="group mt-3.5 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs font-medium text-[#D8D1D3] transition hover:border-[#C98A4B]/70 hover:bg-[#C98A4B]/10"
+                      className="group mt-3.5 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs font-medium text-[#D8D1D3] transition hover:border-[#8A2536] hover:bg-[#5A1823]/30"
                     >
                       <span className="inline-flex items-center gap-2">
-                        <GraduationCap className="h-4 w-4 text-[#C98A4B]" />
+                        <GraduationCap className="h-4 w-4 text-[#9AA3A8]" />
                         {t("MAKIDO Academy & Certified Graduates", "أكاديمية ماكيدو وبورتفوليو الخريجين")}
                       </span>
                       <ChevronIcon className="h-4 w-4 text-[#9AA3A8] transition-transform group-hover:translate-x-0.5" />
@@ -736,15 +740,15 @@ export function HomeClient({
 
       {/* ==================== INFINITE BRAND & CAPABILITIES MARQUEE ==================== */}
       <div
-        className="makido-marquee-wrap overflow-hidden border-y border-white/8 bg-[#0B0406]/85 py-3"
+        className="makido-marquee-wrap overflow-hidden border-y border-white/10 bg-[#0A0506]/90 py-3"
         dir="ltr"
         aria-label="MAKIDO brands and capabilities"
       >
-        <div className="makido-marquee-track items-center gap-8 text-[11px] font-semibold tracking-[0.22em] text-[#9AA3A8]/80 uppercase">
+        <div className="makido-marquee-track items-center gap-8 text-[11px] font-semibold tracking-[0.22em] text-[#9AA3A8] uppercase">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <span key={`${item}-${idx}`} className="inline-flex items-center gap-8 whitespace-nowrap">
               <span>{item}</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#8A2536]" />
+              <span className="h-1.5 w-1.5 bg-[#5A1823]" />
             </span>
           ))}
         </div>
@@ -853,7 +857,7 @@ export function HomeClient({
               <div
                 aria-hidden
                 className="makido-god-rays pointer-events-none absolute right-[12%] top-1/2 h-[420px] w-[420px] rounded-full"
-                style={{ "--ray-color": `${activeService.accent}38` } as React.CSSProperties}
+                style={{ "--ray-color": "rgba(90, 24, 35, 0.44)" } as React.CSSProperties}
               />
 
               <div
@@ -1002,7 +1006,7 @@ export function HomeClient({
                       onClick={() => setActiveServiceIdx(idx)}
                       aria-label={sv.titleEn}
                       className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        idx === activeServiceIdx ? "w-6 bg-[#E04862]" : "w-1.5 bg-white/20 hover:bg-white/40"
+                        idx === activeServiceIdx ? "w-6 bg-[#F6F3EE]" : "w-1.5 bg-white/20 hover:bg-white/40"
                       }`}
                     />
                   ))}
@@ -1043,7 +1047,7 @@ export function HomeClient({
                         : highlightedInd.statLabelEn}
                     </div>
                   </div>
-                  <div className="font-display shrink-0 text-2xl font-bold text-[#E04862] sm:text-4xl">
+                  <div className="font-display shrink-0 text-2xl font-bold text-[#F6F3EE] sm:text-4xl">
                     <OdometerValue value={highlightedInd.statValue} />
                   </div>
                 </div>
@@ -1088,13 +1092,13 @@ export function HomeClient({
                           {t("Reels 9:16", "ريلز 9:16")}
                         </span>
                       )}
-                      <span className="text-[#E04862]" dir="ltr">
+                      <span className="rounded-full bg-[#5A1823]/75 px-2.5 py-0.5 text-[#F6F3EE]" dir="ltr">
                         {ind.statValue}
                       </span>
                     </div>
                   </div>
 
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#8A2536]/60 bg-[#5A1823]/25 text-[#F6F3EE] transition group-hover:border-[#E04862] group-hover:bg-[#5A1823] sm:h-10 sm:w-10">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#8A2536]/65 bg-[#5A1823]/30 text-[#F6F3EE] transition group-hover:border-[#F6F3EE]/60 group-hover:bg-[#5A1823] sm:h-10 sm:w-10">
                     <ChevronIcon className="h-4 w-4" />
                   </span>
                 </Link>
@@ -1118,7 +1122,7 @@ export function HomeClient({
                 <div className="makido-wireframe-floor h-64 w-full" />
                 <div
                   aria-hidden
-                  className="makido-floor-glow absolute bottom-2 left-1/2 h-24 w-72 -translate-x-1/2 rounded-full bg-[#D63B55]/25 blur-3xl"
+                  className="makido-floor-glow absolute bottom-2 left-1/2 h-24 w-72 -translate-x-1/2 rounded-full bg-[#5A1823]/55 blur-3xl"
                 />
               </div>
 
@@ -1149,8 +1153,8 @@ export function HomeClient({
                         onMouseEnter={() => setActiveStepIdx(idx)}
                         className={`group relative flex flex-col items-center overflow-hidden rounded-2xl border px-2 py-4 transition cursor-pointer sm:py-6 ${
                           isActive
-                            ? "-translate-y-1 border-[#9E2A3D] bg-[#5A1823]/45 shadow-[0_0_30px_-8px_rgba(214,59,85,0.85)]"
-                            : "border-white/10 bg-black/30 hover:border-white/25"
+                            ? "-translate-y-1 border-[#8A2536] bg-[#5A1823]/55 shadow-[0_0_30px_-8px_rgba(90,24,35,0.95)]"
+                            : "border-white/10 bg-[#0A0506]/50 hover:border-white/25"
                         }`}
                       >
                         <span
@@ -1165,13 +1169,13 @@ export function HomeClient({
                           {isActive && !processPaused ? (
                             <span
                               key={`step-prog-${step.num}`}
-                              className="makido-progress-fill block h-full w-full bg-[#E04862]"
+                              className="makido-progress-fill block h-full w-full bg-[#F6F3EE]"
                               style={{ "--cycle-ms": `${PROCESS_CYCLE_MS}ms` } as React.CSSProperties}
                             />
                           ) : (
                             <span
                               className={`block h-full w-full transition ${
-                                isActive ? "bg-[#E04862]" : "bg-transparent"
+                                isActive ? "bg-[#F6F3EE]" : "bg-transparent"
                               }`}
                             />
                           )}
@@ -1223,7 +1227,7 @@ export function HomeClient({
                     <article className="makido-card flex h-full flex-col justify-between rounded-2xl p-6">
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-0.5 text-[#E04862]">
+                          <div className="flex items-center gap-0.5 text-[#F6F3EE]">
                             {Array.from({ length: review.rating }).map((_, i) => (
                               <Star key={i} className="h-3.5 w-3.5 fill-current" />
                             ))}
@@ -1381,7 +1385,7 @@ export function HomeClient({
 
                   {/* Smart Tailored Recommendation Banner */}
                   <div className="flex items-start gap-3 rounded-2xl border border-[#8A2536]/45 bg-[#5A1823]/20 px-4 py-3.5 text-xs leading-relaxed text-[#E5E0E1] sm:text-sm">
-                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#E04862]" />
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#9AA3A8]" />
                     <span>{smartRecommendation}</span>
                   </div>
 
@@ -1472,7 +1476,7 @@ export function HomeClient({
           >
             <div className="mb-4 flex items-center justify-between gap-4">
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.2em] text-[#E04862] uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-[#9AA3A8] uppercase">
                   {t("MAKIDO PRODUCTION SHOWREEL", "شوريـل إنتاج ماكيدو")}
                 </p>
                 <h3 className="font-display mt-0.5 text-xl font-bold text-[#F6F3EE]">
@@ -1545,7 +1549,7 @@ export function HomeClient({
                       onClick={() => setReelSlideIdx(idx)}
                       className={`overflow-hidden rounded-xl border p-2 text-left transition cursor-pointer ${
                         idx === reelSlideIdx
-                          ? "border-[#E04862] bg-[#5A1823]/30"
+                          ? "border-[#8A2536] bg-[#5A1823]/40"
                           : "border-white/10 bg-white/[0.02] hover:border-white/25"
                       }`}
                     >
