@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7A1D2D" />
+      <stop offset="55%" stop-color="#2A0B11" />
+      <stop offset="100%" stop-color="#0A0506" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#F6F3EE" stroke-opacity="0.18" stroke-width="1.5" />
+  <!-- Official MAKIDO slanted parallel M bars + silver square dot -->
+  <polygon points="21,15 30,15 17,49 8,49" fill="#F6F3EE" />
+  <polygon points="36,15 45,15 32,49 23,49" fill="#F6F3EE" />
+  <rect x="46" y="15" width="9" height="9" fill="#9AA3A8" />
+  <polygon points="46,28 55,28 55,49 46,49" fill="#E04862" />
+</svg>

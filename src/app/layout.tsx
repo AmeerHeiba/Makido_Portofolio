@@ -7,15 +7,43 @@ import { ScrollProgressAndGlow } from "@/components/ScrollProgressAndGlow";
 import { FloatingWhatsAppBar } from "@/components/FloatingWhatsAppBar";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.makido.agency").replace(/\/+$/, "");
+
 export const metadata: Metadata = {
-  title: "MAKIDO — Marketing And Advertising Agency & Graduates Portfolio Hub",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "MAKIDO — Marketing & Advertising Agency · Creative Academy",
+    template: "%s | MAKIDO Agency",
+  },
   description:
-    "Discover certified creative portfolios from MAKIDO graduates in Marketing, Graphic Design, and Reel Making — plus agency services and academy courses. Your brand deserves to be seen.",
+    "MAKIDO Marketing & Advertising Agency — Commercial Reels, Meta Performance Ads, Brand Identity, Social Media Management & Certified Creative Academy. Your brand deserves to be seen.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "MAKIDO — Graduates Portfolio & Creative Agency",
-    description:
-      "Certified portfolios in Marketing, Graphic Design & Reel Making. Your brand deserves to be seen.",
     type: "website",
+    url: SITE_URL,
+    siteName: "MAKIDO Agency",
+    locale: "en_US",
+    alternateLocale: ["ar_EG"],
+    title: "MAKIDO — Marketing & Advertising Agency · Creative Academy",
+    description:
+      "Commercial Reels, Performance Ads, Brand Identity & Certified Creative Academy — علامتك التجارية تستحق أن تُرى.",
+    images: [
+      {
+        url: "/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "MAKIDO — Marketing & Advertising Agency (www.makido.agency)",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MAKIDO — Marketing & Advertising Agency",
+    description:
+      "Commercial Reels, Meta Ads, Branding & Creative Academy — Your brand deserves to be seen.",
+    images: ["/og-preview.jpg"],
   },
 };
 
